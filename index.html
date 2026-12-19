@@ -243,47 +243,69 @@
             box-shadow: 0 0 15px var(--blood);
             color: #fff;
         }
+
+        .lang-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 200;
+            font-family: 'VT323', monospace;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            color: #fff;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+
+        .lang-btn:hover {
+            background: var(--purple);
+            border-color: var(--purple);
+            box-shadow: 0 0 15px var(--purple);
+        }
     </style>
 </head>
 <body class="crt">
+    <button type="button" id="lang" class="lang-btn" aria-label="English">EN</button>
     <div class="grain" aria-hidden="true"></div>
 
     <header>
         <div class="firm-tag">RDDS PROJECT</div>
         <h1>HALLWAY OF HATE</h1>
         <div class="release-date">EXPECTED: APRIL 2027</div>
-        <a href="#explore" class="btn-scroll">ПОДРОБНЕЕ</a>
+        <a href="#explore" class="btn-scroll" id="more">ПОДРОБНЕЕ</a>
     </header>
 
     <div id="explore" class="container">
         <div class="story-block">
-            <h2>ВВЕДЕНИЕ</h2>
-            <p>Тихий творец Кистер и шумный спортсмен Дастер. Их жизни были обычными, пока мир не начал трещать по швам. Буллинг, предательство, украденная любовь... 
+            <h2 id="intro">ВВЕДЕНИЕ</h2>
+            <p id="p1">Тихий творец Кистер и шумный спортсмен Дастер. Их жизни были обычными, пока мир не начал трещать по швам. Буллинг, предательство, украденная любовь... 
                 Все это копилось внутри, пока не превратилось в <span class="spoiler">чистую Ненависть</span>.</p>
             
-            <p>Однажды ночью реальность Штатов сменилась бесконечным Коридором. Здесь двери ведут не в комнаты, а в самые темные уголки их душ.</p>
-            <div class="hidden-hint">// наведите на закрашенный текст, чтобы увидеть правду</div>
+            <p id="p2">Однажды ночью реальность Штатов сменилась бесконечным Коридором. Здесь двери ведут не в комнаты, а в самые темные уголки их душ.</p>
+            <div class="hidden-hint" id="hint">// наведите на закрашенный текст, чтобы увидеть правду</div>
         </div>
 
         <div class="story-block" style="border-left: 4px solid var(--blood);">
-            <h2>О ИГРЕ</h2>
-            <p>Игра предложит уникальный опыт: выбери своего героя и узнай его личную трагедию.</p>
+            <h2 id="about">О ИГРЕ</h2>
+            <p id="p3">Игра предложит уникальный опыт: выбери своего героя и узнай его личную трагедию.</p>
             
-            <p><strong>СПОЙЛЕР СЕКТОРА 4:</strong> В конце каждой стадии вас ждет <span class="spoiler">Его совсем новое преображение</span>. Сможете ли вы дойти до финала и победить саму Ненависть?</p>
+            <p id="p4"><strong>СПОЙЛЕР СЕКТОРА 4:</strong> В конце каждой стадии вас ждет <span class="spoiler">Его совсем новое преображение</span>. Сможете ли вы дойти до финала и победить саму Ненависть?</p>
         </div>
 
         <div class="stage-info">
             <div class="stage">
                 <h3>STAGE I</h3>
-                <p>Порядок,атмосфера странного одиночества и спокойствия.</p>
+                <p id="s1">Порядок,атмосфера странного одиночества и спокойствия.</p>
             </div>
             <div class="stage">
                 <h3>STAGE II</h3>
-                <p>Искажение блогодаря которому игре придается новый вид.</p>
+                <p id="s2">Искажение блогодаря которому игре придается новый вид.</p>
             </div>
             <div class="stage" style="color: var(--blood);">
                 <h3>STAGE III</h3>
-                <p>Коридор который наполнен ужасами и секретными nps которые могут вас щедро наградить.</p>
+                <p id="s3">Коридор который наполнен ужасами и секретными nps которые могут вас щедро наградить.</p>
             </div>
         </div>
     </div>
@@ -296,8 +318,70 @@
         </div>
 
         <p>RDDS PROJECT © 2026-2027</p>
-        <p style="font-size: 0.6rem;">P.S. Все права защищены.</p>
+        <p id="ps" style="font-size: 0.6rem;">P.S. Все права защищены.</p>
     </footer>
+
+    <script>
+        const copy = {
+            ru: {
+                btn: "EN",
+                label: "English",
+                more: "ПОДРОБНЕЕ",
+                intro: "ВВЕДЕНИЕ",
+                p1: 'Тихий творец Кистер и шумный спортсмен Дастер. Их жизни были обычными, пока мир не начал трещать по швам. Буллинг, предательство, украденная любовь... Все это копилось внутри, пока не превратилось в <span class="spoiler">чистую Ненависть</span>.',
+                p2: "Однажды ночью реальность Штатов сменилась бесконечным Коридором. Здесь двери ведут не в комнаты, а в самые темные уголки их душ.",
+                hint: "// наведите на закрашенный текст, чтобы увидеть правду",
+                about: "О ИГРЕ",
+                p3: "Игра предложит уникальный опыт: выбери своего героя и узнай его личную трагедию.",
+                p4: '<strong>СПОЙЛЕР СЕКТОРА 4:</strong> В конце каждой стадии вас ждет <span class="spoiler">Его совсем новое преображение</span>. Сможете ли вы дойти до финала и победить саму Ненависть?',
+                s1: "Порядок,атмосфера странного одиночества и спокойствия.",
+                s2: "Искажение блогодаря которому игре придается новый вид.",
+                s3: "Коридор который наполнен ужасами и секретными nps которые могут вас щедро наградить.",
+                ps: "P.S. Все права защищены."
+            },
+            en: {
+                btn: "RU",
+                label: "Русский",
+                more: "MORE",
+                intro: "INTRODUCTION",
+                p1: 'Quiet creator Kister and loud athlete Duster. Their lives were ordinary until the world began to split at the seams. Bullying, betrayal, a stolen love... All of it built up inside until it turned into <span class="spoiler">pure Hate</span>.',
+                p2: "One night the reality of the States gave way to an endless Corridor. Here the doors lead not into rooms, but into the darkest corners of their souls.",
+                hint: "// hover the blacked-out text to see the truth",
+                about: "ABOUT THE GAME",
+                p3: "The game offers a unique experience: choose your hero and learn his personal tragedy.",
+                p4: '<strong>SECTOR 4 SPOILER:</strong> At the end of each stage <span class="spoiler">his completely new transformation</span> awaits. Can you reach the finale and defeat Hate itself?',
+                s1: "Order, an atmosphere of strange loneliness and calm.",
+                s2: "A distortion that gives the game a new look.",
+                s3: "A corridor filled with horrors and secret NPCs that can reward you generously.",
+                ps: "P.S. All rights reserved."
+            }
+        };
+        const htmlKeys = { p1: true, p4: true };
+
+        function applyLang(lang) {
+            const pack = copy[lang];
+            Object.keys(pack).forEach(function (key) {
+                if (key === "btn" || key === "label") return;
+                const el = document.getElementById(key);
+                if (!el) return;
+                if (htmlKeys[key]) el.innerHTML = pack[key];
+                else el.textContent = pack[key];
+            });
+            document.documentElement.lang = lang;
+            const btn = document.getElementById("lang");
+            btn.textContent = pack.btn;
+            btn.setAttribute("aria-label", pack.label);
+            try { localStorage.setItem("hoh-lang", lang); } catch (e) {}
+        }
+
+        document.getElementById("lang").addEventListener("click", function () {
+            applyLang(document.documentElement.lang === "en" ? "ru" : "en");
+        });
+
+        try {
+            if (localStorage.getItem("hoh-lang") === "en") applyLang("en");
+        } catch (e) {}
+    </script>
 
 </body>
 </html>

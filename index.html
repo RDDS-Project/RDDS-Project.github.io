@@ -23,7 +23,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Эффект старого монитора */
         .crt::before {
             content: " ";
             position: fixed; top: 0; left: 0; bottom: 0; right: 0;
@@ -44,7 +43,6 @@
             animation: grainShift 0.45s steps(2) infinite;
         }
 
-        /* Главный экран */
         header {
             height: 100vh;
             display: flex;
@@ -81,10 +79,8 @@
             animation: flicker 5.2s infinite;
         }
 
-        /* Секция описания */
         .container {
             max-width: 900px;
-            margin: 0 house;
             margin: 0 auto;
             padding: 100px 20px;
         }
@@ -117,7 +113,6 @@
             animation: runline 1.15s linear infinite;
         }
 
-        /* Спойлеры / Секреты */
         .spoiler {
             background: #222;
             color: #222;
@@ -138,12 +133,6 @@
             margin-top: 10px;
         }
 
-        /* Пасхалка в коде страницы */
-        .easter-egg {
-            display: none;
-        }
-
-        /* Секция Стадий */
         .stage-info {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
@@ -156,7 +145,6 @@
             padding-top: 20px;
         }
 
-        /* Анимации */
         @keyframes glitch {
             0%, 17%, 21%, 58%, 63%, 100% { transform: translate(0); text-shadow: 0 0 20px var(--purple); }
             18% { transform: translate(-7px, 1px); text-shadow: 5px 0 #ff2020; }
@@ -211,7 +199,6 @@
             color: #000;
         }
 
-        /* СТИЛИ ДЛЯ ТВОИХ КНОПОК СОЦСЕТЕЙ */
         .social-links {
             display: flex;
             justify-content: center;
@@ -311,7 +298,6 @@
     </div>
 
     <footer>
-        <!-- КНОПКИ ДЛЯ ТВОИХ ПАБЛИКОВ -->
         <div class="social-links">
             <a href="https://t.me/HALLWAYOFHATE" target="_blank" class="social-btn tg-btn">TELEGRAM CHANNEL</a>
             <a href="https://sds-dev.itch.io/hallway-of-hate" target="_blank" class="social-btn gj-btn">ITCH.IO</a>
